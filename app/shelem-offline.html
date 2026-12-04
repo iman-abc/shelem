@@ -2117,6 +2117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         daghigh_zan: { name: 'دقیق‌زن', description: 'حاکمی که حداقل یک بار دقیقاً به اندازه‌ی تعهدش امتیاز گرفته (بدون حتی یک امتیاز اضافه).', type: 'hakem' },
         seh_taei: { name: 'سه‌تایی پشت‌سرهم', description: 'حاکمی که ۳ بار پشت‌سرهم (در دست‌هایی که خودش حاکم بوده) برده است.', type: 'hakem' },
         majara_joo: { name: 'ماجراجو', description: 'حاکمی که حداقل یک بار تعهد ۱۴۰ یا بیشتر گرفته و حریف ۵۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
+        chal_kon: { name: 'چال‌کن', description: 'بازیکنی که در یک دست، حاکم حریف حداکثر ۲۵ امتیاز گرفته (حریف ۷۰+)، یا حریف حاکم «سفید» شده (۵ یا ۱۰ امتیاز، بدون شلم).', type: 'hakem' },
         // Dealer Badges
         dast_tala: { name: 'دست طلا', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف مثبت و بیشترین بوده است.', type: 'dealer' },
         dast_siah: { name: 'دست‌سیاه', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف منفی و کمترین بوده است.', type: 'dealer' },
@@ -3984,6 +3985,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         
+        // Chal-kon: hakem got <=25 (opposing team players earn it), or opponents went 'sefid' (5/10, no shelem; hakem earns it)
+        const chalKon = {};
+        allHands.forEach(h => {
+            const hs = 165 - h.nonHakemScore;
+            if (hs === 165) return;
+            if (hs <= 25 && h.nonHakemScore >= 70) {
+                getTeamPlayers(game, getOppositeTeam(game, h.hakem)).forEach(p => { chalKon[p] = true; });
+            } else if (h.nonHakemScore === 5 || h.nonHakemScore === 10) {
+                chalKon[h.hakem] = true;
+            }
+        });
+        Object.keys(game.players).forEach(pKey => updatePlayerBadges(newBadges.hakems, pKey, 'chal_kon', !!chalKon[pKey]));
+
         // Competitive Temporary
         const shelemKarCount = Object.keys(game.players).filter(p => newBadges.hakems[p].includes('shelem_kar')).length;
         if (shelemKarCount > 1) {
