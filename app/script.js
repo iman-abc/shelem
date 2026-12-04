@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mohtat: { name: 'محتاط', description: 'حاکمی که حداقل ۴ بار حاکم شده، میانگین تعهدش ۱۲۵ یا کمتر است و هیچ‌وقت منفی نخورده.', type: 'hakem' },
         daghigh_zan: { name: 'دقیق‌زن', description: 'حاکمی که حداقل یک بار دقیقاً به اندازه‌ی تعهدش امتیاز گرفته (بدون حتی یک امتیاز اضافه).', type: 'hakem' },
         seh_taei: { name: 'سه‌تایی پشت‌سرهم', description: 'حاکمی که ۳ بار پشت‌سرهم (در دست‌هایی که خودش حاکم بوده) برده است.', type: 'hakem' },
+        majara_joo: { name: 'ماجراجو', description: 'حاکمی که حداقل یک بار تعهد ۱۴۰ یا بیشتر گرفته و حریف ۵۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
         // Dealer Badges
         dast_tala: { name: 'دست طلا', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف مثبت و بیشترین بوده است.', type: 'dealer' },
         dast_siah: { name: 'دست‌سیاه', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف منفی و کمترین بوده است.', type: 'dealer' },
@@ -1972,6 +1973,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             updatePlayerBadges(newBadges.hakems, pKey, 'seh_taei', bestStreak >= 3);
             updatePlayerBadges(newBadges.hakems, pKey, 'bi_bakht', stats.hakemHands.length >= 3 && stats.failedHands.length === 0);
+            updatePlayerBadges(newBadges.hakems, pKey, 'majara_joo', stats.hakemHands.some(h => h.commitment >= 140 && h.nonHakemScore >= 50));
             updatePlayerBadges(newBadges.hakems, pKey, 'ghomar_baz', stats.commitments.filter(c => c >= 145).length >= 2);
             updatePlayerBadges(newBadges.hakems, pKey, 'mohtat', stats.hakemHands.length >= 4 && stats.failedHands.length === 0 &&
                 (stats.commitments.reduce((a, b) => a + b, 0) / stats.commitments.length) <= 125);
