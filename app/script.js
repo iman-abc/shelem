@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="team-score-card">
                     <div class="team-info">
                         <div class="team-names-badges">
-                            <span class="team-names">${teamLabel(game, 'team1')}</span><button class="edit-team-btn" data-edit-teams="1" title="ویرایش نام تیم">✎</button>
+                            <span class="team-names">${teamLabel(game, 'team1')}</span><button class="edit-team-btn" data-edit-teams="1" title="ویرایش نام بازیکنان و تیم‌ها">✎</button>
                             <div class="badges-container">${renderBadges(team1Badges, 'team')}</div>
                         </div>
                         <span class="team-score score-value ${team1Score < 0 ? 'negative' : team1Score === 0 ? 'zero' : ''}">${team1Score === 0 ? 'صفر' : toPersianDigits(team1Score)}</span>
@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="team-score-card">
                     <div class="team-info">
                          <div class="team-names-badges">
-                            <span class="team-names">${teamLabel(game, 'team2')}</span><button class="edit-team-btn" data-edit-teams="1" title="ویرایش نام تیم">✎</button>
+                            <span class="team-names">${teamLabel(game, 'team2')}</span><button class="edit-team-btn" data-edit-teams="1" title="ویرایش نام بازیکنان و تیم‌ها">✎</button>
                             <div class="badges-container">${renderBadges(team2Badges, 'team')}</div>
                         </div>
                         <span class="team-score score-value ${team2Score < 0 ? 'negative' : team2Score === 0 ? 'zero' : ''}">${team2Score === 0 ? 'صفر' : toPersianDigits(team2Score)}</span>
@@ -1503,8 +1503,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="modal-sub">حاکم: <strong>${toPersianName(game.players[hand.hakem])}</strong> · تعهد: <strong>${commitLabel}</strong></p>
             ${hand.commitment <= 165 ? `<p class="fail-threshold">اگر حریف ${toPersianDigits(failAt)} یا بیشتر بگیرد، حاکم منفی می‌خورد</p>` : ''}
             ${isLocked(game, nonHakemTeam) ? `<p class="fail-threshold" style="color:var(--primary-color)">🔒 تیم حریف بالای ${toPersianDigits(lockThreshold(game))} است؛ امتیازش فقط وقتی حساب می‌شود که حاکم منفی بخورد.</p>` : ''}
-            <p class="modal-sub">حکم یا نرس (اختیاری)</p>
+            <p class="modal-sub">حکم یا نرس (الزامی)</p>
             <div class="suit-chips">${suitChips}</div>
+            <p class="fail-threshold" id="suit-required-msg" hidden>ابتدا «حکم» یا «نرس» را انتخاب کنید.</p>
             <p class="modal-sub" style="margin-bottom:.5rem">تیم ${nonHakemPlayers.join(' و ')} چند امتیاز گرفتند؟</p>
             <div class="button-grid full-width-3 score-grid" style="max-height: 260px; overflow-y: auto;">
                 ${buttons}
@@ -1517,11 +1518,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     const already = chip.classList.contains('selected');
                     document.querySelectorAll('.suit-chip').forEach(c => c.classList.remove('selected'));
                     if (already) { delete hand.suit; } else { chip.classList.add('selected'); hand.suit = chip.dataset.suit; }
+                    document.getElementById('suit-required-msg').hidden = true;
                     db.save();
                 });
             });
             document.querySelectorAll('.score-grid .grid-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
+                    if (!hand.suit) { document.getElementById('suit-required-msg').hidden = false; return; }
                     const nonHakemScore = parseInt(e.currentTarget.dataset.score);
                     closeModal();
                     calculateAndRecordScores(gameId, nonHakemScore);
@@ -1798,13 +1801,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = (t) => ((game.teamNames && game.teamNames[t]) || '').replace(/"/g, '&quot;');
         const def = (t) => getTeamPlayers(game, t).map(p => toPersianName(game.players[p])).join(' و ');
         openModal(`
-            <div class="modal-header"><h2>ویرایش نام تیم‌ها</h2><button class="modal-close-btn">&times;</button></div>
+            <div class="modal-header"><h2>ویرایش نام‌ها</h2><button class="modal-close-btn">&times;</button></div>
+            <p class="modal-sub">نام بازیکنان</p>
+            ${['p1', 'p3', 'p2', 'p4'].map((k, i) => `<div class="form-group"><label>${i < 2 ? 'تیم اول' : 'تیم دوم'} · بازیکن ${toPersianDigits(i % 2 + 1)}</label><input type="text" class="form-control player-name-edit" data-player="${k}" value="${(game.players[k] || '').replace(/"/g, '&quot;')}"></div>`).join('')}
+            <p class="modal-sub">نام تیم‌ها (اختیاری)</p>
             <div class="form-group"><label>تیم اول</label><input type="text" id="team-name-1" class="form-control" value="${val('team1')}" placeholder="${def('team1')}"></div>
             <div class="form-group"><label>تیم دوم</label><input type="text" id="team-name-2" class="form-control" value="${val('team2')}" placeholder="${def('team2')}"></div>
             <p class="modal-sub">اگر خالی بگذارید، نام بازیکنان نمایش داده می‌شود.</p>
             <button id="save-team-names" class="btn btn-primary btn-full">ذخیره</button>
         `, () => {
             document.getElementById('save-team-names').addEventListener('click', () => {
+                document.querySelectorAll('.player-name-edit').forEach(inp => {
+                    const nm = toPersianName(normalizeName(inp.value));
+                    if (nm) game.players[inp.dataset.player] = nm;
+                });
                 game.teamNames = {
                     team1: document.getElementById('team-name-1').value.trim().replace(/\s+/g, ' '),
                     team2: document.getElementById('team-name-2').value.trim().replace(/\s+/g, ' ')
