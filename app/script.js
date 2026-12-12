@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         majara_joo: { name: 'ماجراجو', description: 'حاکمی که حداقل یک بار تعهد ۱۴۰ یا بیشتر گرفته و حریف ۵۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
         chal_kon: { name: 'چال‌کن', description: 'بازیکنی که در یک دست، حاکم حریف حداکثر ۳۰ امتیاز گرفته و تیم او ۶۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
         sefid: { name: 'سفید', description: 'حاکمی که تعهد ۱۵۵ یا بیشتر گفته، شلم نکرده، حریف حتی چند امتیاز گرفته و خودش منفی نخورده است.', type: 'hakem' },
-        bad_nars: { name: 'بد نرس', description: 'حاکمی که «نرس» گفته و در همان دست حداکثر ۸۵ امتیاز گرفته (حریف ۸۰ امتیاز یا بیشتر).', type: 'hakem' },
+        bad_nars: { name: 'بد نرس', description: 'حاکمی که «نرس» گفته و در همان دست حریف ۶۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
         // Dealer Badges
         dast_tala: { name: 'دست طلا', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف مثبت و بیشترین بوده است.', type: 'dealer' },
         dast_siah: { name: 'دست‌سیاه', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف منفی و کمترین بوده است.', type: 'dealer' },
@@ -1995,7 +1995,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Chal-kon (to the opposing team's players): hakem got <=30 and the opponents got 60+
         // Sefid (to the hakem): bid >=155, not a shelem, opponents scored something, hakem not manfi
-        // Bad-nars (to the hakem): called nars and scored <=85
+        // Bad-nars (to the hakem): called nars and the opponents scored 60+
         const chalKon = {}, sefid = {}, badNars = {};
         allHands.forEach(h => {
             const hs = 165 - h.nonHakemScore;
@@ -2004,7 +2004,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 getTeamPlayers(game, getOppositeTeam(game, h.hakem)).forEach(p => { chalKon[p] = true; });
             }
             if (hs !== 165 && h.commitment >= 155 && h.nonHakemScore > 0 && hs >= h.commitment) sefid[h.hakem] = true;
-            if (h.suit === 'nars' && hs <= 85) badNars[h.hakem] = true;
+            if (h.suit === 'nars' && h.nonHakemScore >= 60) badNars[h.hakem] = true;
         });
         Object.keys(game.players).forEach(pKey => {
             updatePlayerBadges(newBadges.hakems, pKey, 'chal_kon', !!chalKon[pKey]);
