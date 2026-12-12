@@ -107,7 +107,9 @@ document.addEventListener('DOMContentLoaded', () => {
         daghigh_zan: { name: 'دقیق‌زن', description: 'حاکمی که حداقل یک بار دقیقاً به اندازه‌ی تعهدش امتیاز گرفته (بدون حتی یک امتیاز اضافه).', type: 'hakem' },
         seh_taei: { name: 'سه‌تایی پشت‌سرهم', description: 'حاکمی که ۳ بار پشت‌سرهم (در دست‌هایی که خودش حاکم بوده) برده است.', type: 'hakem' },
         majara_joo: { name: 'ماجراجو', description: 'حاکمی که حداقل یک بار تعهد ۱۴۰ یا بیشتر گرفته و حریف ۵۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
-        chal_kon: { name: 'چال‌کن', description: 'بازیکنی که در یک دست، حاکم حریف حداکثر ۲۵ امتیاز گرفته (حریف ۷۰+)، یا حریف حاکم «سفید» شده (۵ یا ۱۰ امتیاز، بدون شلم).', type: 'hakem' },
+        chal_kon: { name: 'چال‌کن', description: 'بازیکنی که در یک دست، حاکم حریف حداکثر ۳۰ امتیاز گرفته و تیم او ۶۰ امتیاز یا بیشتر گرفته است.', type: 'hakem' },
+        sefid: { name: 'سفید', description: 'حاکمی که تعهد ۱۵۵ یا بیشتر گفته، شلم نکرده، حریف حتی چند امتیاز گرفته و خودش منفی نخورده است.', type: 'hakem' },
+        bad_nars: { name: 'بد نرس', description: 'حاکمی که «نرس» گفته و در همان دست حداکثر ۸۵ امتیاز گرفته (حریف ۸۰ امتیاز یا بیشتر).', type: 'hakem' },
         // Dealer Badges
         dast_tala: { name: 'دست طلا', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف مثبت و بیشترین بوده است.', type: 'dealer' },
         dast_siah: { name: 'دست‌سیاه', description: 'تنها کسی که حداقل سه بار دست داده و در مجموع تفاضل امتیاز تیمش از حریف منفی و کمترین بوده است.', type: 'dealer' },
@@ -1991,18 +1993,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         
-        // Chal-kon: hakem got <=25 (opposing team players earn it), or opponents went 'sefid' (5/10, no shelem; hakem earns it)
-        const chalKon = {};
+        // Chal-kon (to the opposing team's players): hakem got <=30 and the opponents got 60+
+        // Sefid (to the hakem): bid >=155, not a shelem, opponents scored something, hakem not manfi
+        // Bad-nars (to the hakem): called nars and scored <=85
+        const chalKon = {}, sefid = {}, badNars = {};
         allHands.forEach(h => {
             const hs = 165 - h.nonHakemScore;
-            if (hs === 165) return;
-            if (hs <= 25 && h.nonHakemScore >= 70) {
+            if (Number.isNaN(hs)) return;
+            if (hs <= 30 && h.nonHakemScore >= 60) {
                 getTeamPlayers(game, getOppositeTeam(game, h.hakem)).forEach(p => { chalKon[p] = true; });
-            } else if (h.nonHakemScore === 5 || h.nonHakemScore === 10) {
-                chalKon[h.hakem] = true;
             }
+            if (hs !== 165 && h.commitment >= 155 && h.nonHakemScore > 0 && hs >= h.commitment) sefid[h.hakem] = true;
+            if (h.suit === 'nars' && hs <= 85) badNars[h.hakem] = true;
         });
-        Object.keys(game.players).forEach(pKey => updatePlayerBadges(newBadges.hakems, pKey, 'chal_kon', !!chalKon[pKey]));
+        Object.keys(game.players).forEach(pKey => {
+            updatePlayerBadges(newBadges.hakems, pKey, 'chal_kon', !!chalKon[pKey]);
+            updatePlayerBadges(newBadges.hakems, pKey, 'sefid', !!sefid[pKey]);
+            updatePlayerBadges(newBadges.hakems, pKey, 'bad_nars', !!badNars[pKey]);
+        });
 
         // Competitive Temporary
         const shelemKarCount = Object.keys(game.players).filter(p => newBadges.hakems[p].includes('shelem_kar')).length;
