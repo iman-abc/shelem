@@ -133,11 +133,10 @@ main, main.header-scrolled { padding-top: calc(var(--header-height) + 1rem) !imp
 /* --- Optional suit chips in score modal --- */
 .suit-chips { display: flex; gap: .5rem; justify-content: center; margin: .5rem 0 1rem; }
 .suit-chip {
-    width: 52px; height: 44px; border-radius: 12px; font-size: 1.4rem; cursor: pointer;
+    min-width: 80px; padding: 0 1rem; height: 44px; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer;
     background: var(--surface-2); border: 1px solid var(--border-color); color: var(--text-color);
 }
 .suit-chip.selected { background: var(--primary-soft); border-color: var(--primary-color); }
-.suit-chip[data-suit="hearts"], .suit-chip[data-suit="diamonds"] { color: #ef4444; }
 .modal-sub { color: var(--text-muted); font-size: .9rem; text-align: center; margin-bottom: .25rem; }
 .fail-threshold { color: var(--danger-color); font-size: .85rem; text-align: center; margin-bottom: .75rem; }
 

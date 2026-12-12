@@ -95,18 +95,10 @@ document.addEventListener('DOMContentLoaded', () => {
         mazad_chi: { name: 'مازادچی', description: 'کسی که در میانگین دفعاتی که حکومت موفق داشته با بیشترین اختلاف (بیشتر از ۳۰) نسبت به مقدار تعهد خود برنده شده.', type: 'hakem' },
         badshans_milimetri: { name: 'بدشانس میلی‌متری', description: 'کسی که در میانگین دفعاتی که حکومت ناموفق داشته با کمترین اختلاف (کمتر از ۱۰) نسبت به مقدار تعهد خود بازنده شده.', type: 'hakem' },
         doshman_shad_kon: { name: 'دشمن‌شادکن', description: 'کسی که در مجموع دفعاتی که حاکم بوده، بیشتر از اینکه برای تیمش سود داشته باشد، ضرر زده است.', type: 'hakem' },
-        del_chi: { name: 'دل‌چی', description: 'برای هر کس که بیش از ۳ بار حاکم شده و بیش از نصف دفعاتی که حاکم شده خال دل را حکم کرده است.', type: 'hakem' },
-        gishniz_chi: { name: 'گشنیزچی', description: 'برای هر کس که بیش از ۳ بار حاکم شده و حداقل نصف دفعاتی که حاکم شده خال گشنیز را حکم کرده است.', type: 'hakem' },
-        pik_chi: { name: 'پیک‌چی', description: 'برای هر کس که بیش از ۳ بار حاکم شده و حداقل نصف دفعاتی که حاکم شده خال پیک را حکم کرده است.', type: 'hakem' },
-        khesht_chi: { name: 'خشت‌چی', description: 'برای هر کس که بیش از ۳ بار حاکم شده و حداقل نصف دفعاتی که حاکم شده خال خشت را حکم کرده است.', type: 'hakem' },
-        soltan_hearts: { name: 'سلطان ♥', description: 'کسی که بیشتر از حاکمان دیگر (و حداقل ۳ بار) خال دل را به عنوان حکم انتخاب کرده است.', type: 'hakem' },
-        soltan_spades: { name: 'سلطان ♠', description: 'کسی که بیشتر از حاکمان دیگر (و حداقل ۳ بار) خال پیک را به عنوان حکم انتخاب کرده است.', type: 'hakem' },
-        soltan_clubs: { name: 'سلطان ♣', description: 'کسی که بیشتر از حاکمان دیگر (و حداقل ۳ بار) خال گشنیز را به عنوان حکم انتخاب کرده است.', type: 'hakem' },
-        soltan_diamonds: { name: 'سلطان ♦', description: 'کسی که بیشتر از حاکمان دیگر (و حداقل ۳ بار) خال خشت را به عنوان حکم انتخاب کرده است.', type: 'hakem' },
-        nim_soltan_hearts: { name: 'نیم‌سلطان ♥', description: 'به همراه دیگران، بیشترین تعداد حکم دل را (حداقل ۳ بار) داشته است.', type: 'hakem' },
-        nim_soltan_spades: { name: 'نیم‌سلطان ♠', description: 'به همراه دیگران، بیشترین تعداد حکم پیک را (حداقل ۳ بار) داشته است.', type: 'hakem' },
-        nim_soltan_clubs: { name: 'نیم‌سلطان ♣', description: 'به همراه دیگران، بیشترین تعداد حکم گشنیز را (حداقل ۳ بار) داشته است.', type: 'hakem' },
-        nim_soltan_diamonds: { name: 'نیم‌سلطان ♦', description: 'به همراه دیگران، بیشترین تعداد حکم خشت را (حداقل ۳ بار) داشته است.', type: 'hakem' },
+        soltan_hokm: { name: 'سلطان حکم', description: 'کسی که بیشتر از حاکمان دیگر (و حداقل ۳ بار) «حکم» گفته است.', type: 'hakem' },
+        soltan_nars: { name: 'سلطان نرس', description: 'کسی که بیشتر از حاکمان دیگر (و حداقل ۳ بار) «نرس» گفته است.', type: 'hakem' },
+        nim_soltan_hokm: { name: 'نیم‌سلطان حکم', description: 'به همراه دیگران، بیشترین تعداد «حکم» را (حداقل ۳ بار) گفته است.', type: 'hakem' },
+        nim_soltan_nars: { name: 'نیم‌سلطان نرس', description: 'به همراه دیگران، بیشترین تعداد «نرس» را (حداقل ۳ بار) گفته است.', type: 'hakem' },
         super_hakem: { name: 'سوپر حاکم', description: 'کسی که حداقل سه بار حاکم بوده و در مجموع دفعاتی که حاکم شده بیشترین امتیاز را گرفته است.', type: 'hakem' },
         super_manfi_khor: { name: 'سوپر منفی‌خور', description: 'کسی که حداقل سه بار حاکم بوده و در مجموع کمترین امتیاز (منفی) را کسب کرده است.', type: 'hakem' },
         bi_bakht: { name: 'بی‌باخت', description: 'حاکمی که حداقل ۳ بار حاکم شده و تا الان حتی یک بار هم منفی نخورده است.', type: 'hakem' },
@@ -430,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="current-hand-box">
                     <p style="font-size: 1.2rem; font-weight: 500;">
                         <strong>حاکم:</strong> ${toPersianName(game.players[currentHand.hakem])} (<span class="score-value">${toPersianDigits(currentHand.commitment)}</span> امتیاز)
-                        ${currentHand.suit ? `<strong>حکم:</strong> <span class="suit">${getSuitSymbol(currentHand.suit)}</span>` : ''}
+                        ${currentHand.suit ? `<strong>${getHokmLabel(currentHand.suit)}</strong>` : ''}
                         <br>
                         <span style="font-size: 1rem; font-weight: normal;">اگر ${nonHakemTeamPlayers.join(' و ')} <span class="score-value">${toPersianDigits(pointsToFail)}</span> امتیاز بگیرند، حاکم منفی می‌خورد.</span>
                     </p>
@@ -649,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="hand-card-body">
                             <span><strong>حاکم:</strong> ${toPersianName(game.players[hand.hakem])}</span>
                             <span><strong>تعهد:</strong> <span class="score-value">${toPersianDigits(hand.commitment)}</span></span>
-                            ${hand.suit ? `<span><strong>حکم:</strong> <span class="suit">${getSuitSymbol(hand.suit)}</span></span>` : ''}
+                            ${hand.suit ? `<span><strong>${getHokmLabel(hand.suit)}</strong></span>` : ''}
                         </div>
                         <div class="hand-card-footer">
                             <div class="score-box score-box-hakem ${hakemStatusClass}">
@@ -805,16 +797,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const createAggregateSuitChart = (playerStats, game) => {
         const wrapper = document.getElementById('agg-suit-chart')?.closest('.chart-wrapper');
-        const order = ['spades', 'hearts', 'diamonds', 'clubs'];
-        const st = { spades: { s: 0, f: 0 }, hearts: { s: 0, f: 0 }, diamonds: { s: 0, f: 0 }, clubs: { s: 0, f: 0 } };
+        const order = ['hokm', 'nars'];
+        const st = { hokm: { s: 0, f: 0 }, nars: { s: 0, f: 0 } };
         let any = false;
         game.hands.forEach(hand => {
-            if (!st[hand.suit]) return;
+            const kind = getHokmKind(hand.suit);
+            if (!kind) return;
             any = true;
-            hand.scores[getTeam(game, hand.hakem)] >= 0 ? st[hand.suit].s++ : st[hand.suit].f++;
+            hand.scores[getTeam(game, hand.hakem)] >= 0 ? st[kind].s++ : st[kind].f++;
         });
         if (!any) { if (wrapper) wrapper.hidden = true; return; }
-        createStackedBarChart('agg-suit-chart', 'حکم‌ها', order.map(getSuitSymbol), order.map(x => st[x].s), order.map(x => st[x].f));
+        createStackedBarChart('agg-suit-chart', 'حکم‌ها', order.map(getHokmLabel), order.map(x => st[x].s), order.map(x => st[x].f));
     };
 
     const createAggregateSuccessChart = (playerStats, game) => {
@@ -833,8 +826,8 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.keys(game.players).forEach(pKey => {
             playerStats[pKey] = {
                 name: toPersianName(game.players[pKey]), hakemCount: 0, successfulHakem: 0, commitments: {},
-                suits: { spades: {s:0, f:0}, hearts: {s:0, f:0}, diamonds: {s:0, f:0}, clubs: {s:0, f:0} },
-                dealerCommitments: {}, dealerSuits: { spades: {s:0, f:0}, hearts: {s:0, f:0}, diamonds: {s:0, f:0}, clubs: {s:0, f:0} },
+                suits: { hokm: {s:0, f:0}, nars: {s:0, f:0} },
+                dealerCommitments: {}, dealerSuits: { hokm: {s:0, f:0}, nars: {s:0, f:0} },
                 pointsFor: 0, pointsAgainst: 0, shelemCount: 0, yasaCount: 0, deals: 0,
                 dealsSuccess: 0, dealsFail: 0, dealsShelem: 0, dealsYasa: 0
             };
@@ -855,11 +848,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isSuccess) {
                 playerStats[dealerKey].dealsSuccess++;
                 playerStats[dealerKey].dealerCommitments[hand.commitment].s++;
-                if (hand.suit) playerStats[dealerKey].dealerSuits[hand.suit].s++;
+                if (hand.suit) playerStats[dealerKey].dealerSuits[getHokmKind(hand.suit)].s++;
             } else {
                 playerStats[dealerKey].dealsFail++;
                 playerStats[dealerKey].dealerCommitments[hand.commitment].f++;
-                if (hand.suit) playerStats[dealerKey].dealerSuits[hand.suit].f++;
+                if (hand.suit) playerStats[dealerKey].dealerSuits[getHokmKind(hand.suit)].f++;
             }
             if (isShelem) playerStats[dealerKey].dealsShelem++;
             if (isYasa) playerStats[dealerKey].dealsYasa++;
@@ -870,10 +863,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isSuccess) {
                 playerStats[hakemKey].successfulHakem++;
                 playerStats[hakemKey].commitments[hand.commitment].s++;
-                if (hand.suit) playerStats[hakemKey].suits[hand.suit].s++;
+                if (hand.suit) playerStats[hakemKey].suits[getHokmKind(hand.suit)].s++;
             } else {
                 playerStats[hakemKey].commitments[hand.commitment].f++;
-                if (hand.suit) playerStats[hakemKey].suits[hand.suit].f++;
+                if (hand.suit) playerStats[hakemKey].suits[getHokmKind(hand.suit)].f++;
             }
             playerStats[hakemKey].pointsFor += hakemScore;
             playerStats[hakemKey].pointsAgainst += hand.scores[getOppositeTeam(game, hakemKey)];
@@ -930,7 +923,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return top === undefined ? null : { value: top, count: cnt[top] };
         };
         r.commonCommit = mode(hands.map(h => h.commitment));
-        const suits = hands.map(h => h.suit).filter(Boolean);
+        const suits = hands.map(h => getHokmKind(h.suit)).filter(Boolean);
         r.commonSuit = suits.length ? mode(suits) : null;
 
         // longest run of hands won (higher score than the opponent) per team
@@ -991,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (a.streak) facts.push(`طولانی‌ترین برد پشت‌سرهم: ${teamLabel(game, a.streak.team)} با <b>${nf(a.streak.n)}</b> دست.`);
         if (a.highestCommit) facts.push(`بالاترین تعهدِ موفق: <b>${nf(a.highestCommit.commitment)}</b> توسط ${pn(a.highestCommit.hakem)} (دست ${nf(a.highestCommit.hand)}).`);
         if (a.commonCommit) facts.push(`پرتکرارترین تعهد: <b>${nf(a.commonCommit.value)}</b> (${nf(a.commonCommit.count)} بار).`);
-        if (a.commonSuit) facts.push(`پرتکرارترین حکم: <span class="suit">${getSuitSymbol(a.commonSuit.value)}</span> (${nf(a.commonSuit.count)} بار).`);
+        if (a.commonSuit) facts.push(`پرتکرارترین حکم: <b>${getHokmLabel(a.commonSuit.value)}</b> (${nf(a.commonSuit.count)} بار).`);
         if (a.bestHakem) facts.push(`بهترین حاکم: ${pn(a.bestHakem.player)} با مجموع <b>${nf(a.bestHakem.value)}</b> امتیاز.`);
         if (a.luckyDealer) facts.push(`خوش‌قدم‌ترین پاسور: ${pn(a.luckyDealer.player)} (اختلاف مثبت <b>${nf(a.luckyDealer.value)}</b> امتیاز).`);
 
@@ -1138,11 +1131,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const commitFail = Object.keys(stats.commitments).sort((a,b) => a-b).map(c => stats.commitments[c].f);
                 createStackedBarChart(`hakem-commit-chart-${pKey}`, `تعهدها - ${stats.name}`, commitLabels, commitSuccess, commitFail);
 
-                const suitOrder = ['spades', 'hearts', 'diamonds', 'clubs'];
-                const suitLabels = suitOrder.map(s => getSuitSymbol(s));
+                const suitOrder = ['hokm', 'nars'];
+                const suitLabels = suitOrder.map(s => getHokmLabel(s));
                 const suitSuccess = suitOrder.map(s => stats.suits[s].s);
                 const suitFail = suitOrder.map(s => stats.suits[s].f);
-                if ((suitSuccess.concat(suitFail)).some(Boolean)) createStackedBarChart(`hakem-suit-chart-${pKey}`, `خال حکم - ${stats.name}`, suitLabels, suitSuccess, suitFail);
+                if ((suitSuccess.concat(suitFail)).some(Boolean)) createStackedBarChart(`hakem-suit-chart-${pKey}`, `حکم / نرس - ${stats.name}`, suitLabels, suitSuccess, suitFail);
             }
             if (stats.deals > 0) {
                 const commitLabels = Object.keys(stats.dealerCommitments).sort((a,b) => a-b).map(c => toPersianDigits(c));
@@ -1150,11 +1143,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const commitFail = Object.keys(stats.dealerCommitments).sort((a,b) => a-b).map(c => stats.dealerCommitments[c].f);
                 createStackedBarChart(`dealer-commit-chart-${pKey}`, `تعهدها در زمان پاسوری - ${stats.name}`, commitLabels, commitSuccess, commitFail);
 
-                const suitOrder = ['spades', 'hearts', 'diamonds', 'clubs'];
-                const suitLabels = suitOrder.map(s => getSuitSymbol(s));
+                const suitOrder = ['hokm', 'nars'];
+                const suitLabels = suitOrder.map(s => getHokmLabel(s));
                 const suitSuccess = suitOrder.map(s => stats.dealerSuits[s].s);
                 const suitFail = suitOrder.map(s => stats.dealerSuits[s].f);
-                if ((suitSuccess.concat(suitFail)).some(Boolean)) createStackedBarChart(`dealer-suit-chart-${pKey}`, `خال حکم در زمان پاسوری - ${stats.name}`, suitLabels, suitSuccess, suitFail);
+                if ((suitSuccess.concat(suitFail)).some(Boolean)) createStackedBarChart(`dealer-suit-chart-${pKey}`, `حکم / نرس در زمان پاسوری - ${stats.name}`, suitLabels, suitSuccess, suitFail);
             }
         });
         document.querySelectorAll('.individual-stats-grid .chart-wrapper canvas').forEach(cv => {
@@ -1456,15 +1449,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
 
             case 'suit':
-                const suits = ['spades', 'hearts', 'diamonds', 'clubs'];
+                const suits = ['hokm', 'nars'];
                 html = `
                     <div class="modal-header">
                         <h2>انتخاب حکم</h2>
                         <button class="modal-back-btn">&larr;</button>
                     </div>
-                    <div class="button-grid suit-selection full-width-4">
+                    <div class="button-grid suit-selection full-width-2">
                         ${suits.map(s => `
-                            <button class="grid-btn ${handData.suit === s ? 'selected' : ''}" data-suit="${s}">${getSuitSymbol(s)}</button>
+                            <button class="grid-btn ${handData.suit === s ? 'selected' : ''}" data-suit="${s}">${getHokmLabel(s)}</button>
                         `).join('')}
                     </div>
                 `;
@@ -1499,8 +1492,8 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let i = 0; i <= 160; i += 5) {
             buttons += `<button class="grid-btn" data-score="${i}">${toPersianDigits(i)}</button>`;
         }
-        const suitChips = ['spades', 'hearts', 'diamonds', 'clubs'].map(su =>
-            `<button class="suit-chip ${hand.suit === su ? 'selected' : ''}" data-suit="${su}">${getSuitSymbol(su)}</button>`).join('');
+        const suitChips = ['hokm', 'nars'].map(su =>
+            `<button class="suit-chip ${getHokmKind(hand.suit) === su ? 'selected' : ''}" data-suit="${su}">${getHokmLabel(su)}</button>`).join('');
 
         const html = `
             <div class="modal-header">
@@ -1510,7 +1503,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="modal-sub">حاکم: <strong>${toPersianName(game.players[hand.hakem])}</strong> · تعهد: <strong>${commitLabel}</strong></p>
             ${hand.commitment <= 165 ? `<p class="fail-threshold">اگر حریف ${toPersianDigits(failAt)} یا بیشتر بگیرد، حاکم منفی می‌خورد</p>` : ''}
             ${isLocked(game, nonHakemTeam) ? `<p class="fail-threshold" style="color:var(--primary-color)">🔒 تیم حریف بالای ${toPersianDigits(lockThreshold(game))} است؛ امتیازش فقط وقتی حساب می‌شود که حاکم منفی بخورد.</p>` : ''}
-            <p class="modal-sub">حکم (اختیاری)</p>
+            <p class="modal-sub">حکم یا نرس (اختیاری)</p>
             <div class="suit-chips">${suitChips}</div>
             <p class="modal-sub" style="margin-bottom:.5rem">تیم ${nonHakemPlayers.join(' و ')} چند امتیاز گرفتند؟</p>
             <div class="button-grid full-width-3 score-grid" style="max-height: 260px; overflow-y: auto;">
@@ -1737,6 +1730,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const getTeam = (game, playerKey) => (playerKey === 'p1' || playerKey === 'p3') ? 'team1' : 'team2';
     const getOppositeTeam = (game, playerKey) => (getTeam(game, playerKey) === 'team1') ? 'team2' : 'team1';
     const getTeamPlayers = (game, team) => team === 'team1' ? ['p1', 'p3'] : ['p2', 'p4'];
+    // A hand's trump is now just 'hokm' or 'nars'. Old games stored a specific suit: that counts as 'hokm'.
+    const getHokmKind = (suit) => suit === 'nars' ? 'nars' : (suit ? 'hokm' : null);
+    const getHokmLabel = (suit) => suit === 'nars' ? 'نرس' : (suit === 'hokm' || !suit ? 'حکم' : `حکم ${getSuitSymbol(suit)}`);
     const getSuitSymbol = (suit) => ({ spades: '♠', hearts: '♥', diamonds: '♦', clubs: '♣' })[suit] || '';
     const showChangeDealerModal = (gameId) => {
         const game = findGame(gameId);
@@ -1897,7 +1893,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hakemStats[pKey] = {
                 hakemHands: [], successfulHands: [], failedHands: [],
                 totalShelemScore: 0, totalNegativeScore: 0, totalYasaScore: 0,
-                commitments: [], suitCounts: { hearts: 0, spades: 0, clubs: 0, diamonds: 0 },
+                commitments: [], suitCounts: { hokm: 0, nars: 0 },
                 totalHakemScore: 0, totalOpponentScoreWhenHakem: 0,
             };
         });
@@ -1911,7 +1907,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
             stats.hakemHands.push(hand);
             stats.commitments.push(hand.commitment);
-            if (hand.suit) stats.suitCounts[hand.suit]++;
+            if (hand.suit) stats.suitCounts[getHokmKind(hand.suit)]++;
             stats.totalHakemScore += hakemScore;
             stats.totalOpponentScoreWhenHakem += hand.scores[opponentTeam];
     
@@ -1961,12 +1957,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (stats.totalYasaScore < 0) updatePlayerBadges(newBadges.hakems, pKey, 'yasa_khor', true);
     
             // Individual Temporary
-            if (stats.hakemHands.length > 3) {
-                updatePlayerBadges(newBadges.hakems, pKey, 'del_chi', stats.suitCounts.hearts / stats.hakemHands.length > 0.5);
-                updatePlayerBadges(newBadges.hakems, pKey, 'gishniz_chi', stats.suitCounts.clubs / stats.hakemHands.length >= 0.5);
-                updatePlayerBadges(newBadges.hakems, pKey, 'pik_chi', stats.suitCounts.spades / stats.hakemHands.length >= 0.5);
-                updatePlayerBadges(newBadges.hakems, pKey, 'khesht_chi', stats.suitCounts.diamonds / stats.hakemHands.length >= 0.5);
-            }
             updatePlayerBadges(newBadges.hakems, pKey, 'daghigh_zan', stats.hakemHands.some(h => h.commitment <= 165 && h.hakemScore === h.commitment));
             let streak = 0, bestStreak = 0;
             stats.hakemHands.forEach(h => {
@@ -2047,7 +2037,7 @@ document.addEventListener('DOMContentLoaded', () => {
         findWinners(hakemStats, s => s.hakemHands.length >= 3 && s.totalHakemScore < 0 ? s.totalHakemScore : null, (a,b) => a < b).winners.forEach(p => updatePlayerBadges(newBadges.hakems, p, 'super_manfi_khor', true));
     
         // Sultan badges
-        ['hearts', 'spades', 'clubs', 'diamonds'].forEach(suit => {
+        ['hokm', 'nars'].forEach(suit => {
             const { winners, bestValue } = findWinners(hakemStats, s => s.suitCounts[suit]);
             if (bestValue >= 3) {
                 if (winners.length === 1) {
@@ -2152,7 +2142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         diffBadges(oldBadges.teams.team1 || [], newBadges.teams.team1 || [], 'team1', 'team');
         diffBadges(oldBadges.teams.team2 || [], newBadges.teams.team2 || [], 'team2', 'team');
 
-        const changes = Object.keys(badgeLog).map(badgeId => {
+        const changes = Object.keys(badgeLog).filter(id => badgeData[id]).map(badgeId => { // skip retired badge ids (old suit badges)
             const change = badgeLog[badgeId];
             const badgeChip = `<span class="badge-chip" data-badge-id="${badgeId}">${badgeData[badgeId].name}</span>`;
             
